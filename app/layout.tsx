@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Andrea Del Bianco - Frontend Developer',
   description: 'Frontend developer portfolio showcasing modern web experiences with React, Next.js, and Tailwind CSS',
   keywords: ['Frontend Developer', 'React', 'Next.js', 'Web Development', 'Portfolio'],
-  authors: [{ name: 'Alex Rivera' }],
+  authors: [{ name: 'Andrea Del Bianco' }],
   icons: {
     icon: [
       {

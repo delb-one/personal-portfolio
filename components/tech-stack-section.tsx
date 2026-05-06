@@ -1,3 +1,5 @@
+'use client'
+
 import {
   SiReact,
   SiNextdotjs,
@@ -13,6 +15,9 @@ import {
   SiStorybook,
 } from "react-icons/si";
 import { BarChart3, Workflow, Blocks } from "lucide-react";
+import { motion } from 'framer-motion'
+import { fadeInScale, staggerContainer } from '@/lib/animations'
+
 const technologies = [
   { name: "React", icon: SiReact, color: "#61DAFB" },
   { name: "Next.js", icon: SiNextdotjs, color: "#ffffff" },
@@ -33,25 +38,51 @@ const technologies = [
 
 export function TechStackSection() {
   return (
-    <section id="skills" className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30">
+    <section id="tech-stack" className="py-20 px-4 sm:px-6 lg:px-8 bg-secondary/30 overflow-hidden">
       <div className="container mx-auto max-w-6xl">
         <div className="space-y-12">
           <div className="space-y-4 text-center">
-            <h2 className="text-3xl sm:text-4xl font-bold">Tech Stack</h2>
-            <div className="h-1 w-20 bg-linear-to-r from-primary to-accent rounded-full mx-auto" />
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto text-balance">
+            <motion.h2 
+              initial={{ opacity: 0, y: -20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl sm:text-4xl font-bold"
+            >
+              Tech Stack
+            </motion.h2>
+            <motion.div 
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              className="h-1 w-20 bg-linear-to-r from-primary to-accent rounded-full mx-auto" 
+            />
+            <motion.p 
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="text-muted-foreground text-lg max-w-2xl mx-auto text-balance"
+            >
               Technologies and tools I use to bring ideas to life
-            </p>
+            </motion.p>
           </div>
 
-          <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12">
+          <motion.div 
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            className="flex flex-wrap justify-center items-center gap-8 md:gap-12"
+          >
             {technologies.map((tech) => (
-              <div
+              <motion.div
                 key={tech.name}
+                variants={fadeInScale}
+                whileHover={{ y: -8, scale: 1.1 }}
                 className="flex flex-col items-center gap-2 group cursor-pointer"
               >
                 <div
-                  className="p-4 rounded-xl bg-card/50 backdrop-blur border border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                  className="p-4 rounded-xl bg-card/50 backdrop-blur border border-border/50 group-hover:border-primary/50 transition-all duration-300 shadow-sm"
                   style={{ "--icon-color": tech.color } as React.CSSProperties}
                 >
                   <tech.icon
@@ -59,12 +90,12 @@ export function TechStackSection() {
                     style={{ color: tech.color }}
                   />
                 </div>
-                <span className="text-xs md:text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                <span className="text-xs md:text-sm text-muted-foreground group-hover:text-foreground transition-colors font-medium">
                   {tech.name}
                 </span>
-              </div>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
