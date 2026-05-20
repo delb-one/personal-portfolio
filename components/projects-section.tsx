@@ -64,7 +64,7 @@ export function ProjectsSection() {
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
-              className="h-1 w-20 bg-gradient-to-r from-primary to-accent rounded-full mx-auto" 
+              className="h-1 w-20 bg-linear-to-r from-primary to-accent rounded-full mx-auto" 
             />
             <motion.p 
               initial={{ opacity: 0 }}
@@ -91,11 +91,11 @@ export function ProjectsSection() {
                 >
                   {/* Gradient background */}
                   <div
-                    className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                    className={`absolute inset-0 bg-linear-to-br ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                   />
 
                   <div className="relative p-6 space-y-4 flex flex-col h-full">
-                    <div className="space-y-2 flex-grow">
+                    <div className="space-y-2 grow">
                       <h3 className="text-2xl font-bold group-hover:text-primary transition-colors">
                         {project.title}
                       </h3>
@@ -116,7 +116,7 @@ export function ProjectsSection() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="group/btn bg-background/50 hover:bg-primary hover:text-primary-foreground"
+                        className="group/btn bg-background/50 hover:bg-primary "
                         asChild
                       >
                         <a

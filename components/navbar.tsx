@@ -24,9 +24,9 @@ export function Navbar() {
 
   const navLinks = [
     { name: 'About', id: 'about' },
-    { name: 'Skills', id: 'skills' },
+    // { name: 'Skills', id: 'skills' },
     { name: 'Projects', id: 'projects' },
-    { name: 'Contact', id: 'contact' },
+    // { name: 'Contact', id: 'contact' },
   ]
 
   return (
@@ -70,12 +70,12 @@ export function Navbar() {
             ))}
           </div>
 
-          <Button
+          {/* <Button
             onClick={() => scrollToSection('contact')}
             className="bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all hover:scale-105 active:scale-95"
           >
             Get in Touch
-          </Button>
+          </Button> */}
         </div>
       </div>
     </motion.nav>

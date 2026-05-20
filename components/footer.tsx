@@ -22,9 +22,9 @@ export function Footer() {
               © {new Date().getFullYear()} All rights reserved.
             </p>
           </div>
-          <p className="text-xs text-muted-foreground text-center sm:text-right">
+          {/* <p className="text-xs text-muted-foreground text-center sm:text-right">
             Built with Next.js, Tailwind CSS, and Framer Motion
-          </p>
+          </p> */}
         </motion.div>
       </div>
     </footer>

@@ -27,7 +27,7 @@ export function HeroSection() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[120px]"
+          className="absolute top-1/4 left-1/4 w-125 h-125 bg-primary/20 rounded-full blur-[120px]"
         />
         <motion.div
           animate={{
@@ -41,7 +41,7 @@ export function HeroSection() {
             repeat: Infinity,
             ease: "easeInOut"
           }}
-          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-accent/20 rounded-full blur-[120px]"
+          className="absolute bottom-1/4 right-1/4 w-125 h-125 bg-accent/20 rounded-full blur-[120px]"
         />
       </div>
 
@@ -83,14 +83,14 @@ export function HeroSection() {
               <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </span>
           </Button>
-          <Button
+          {/* <Button
             size="lg"
             variant="outline"
             onClick={() => scrollToSection('contact')}
             className="hover:bg-accent/10"
           >
             Contact Me
-          </Button>
+          </Button> */}
         </motion.div>
 
         {/* Social links */}
@@ -120,7 +120,7 @@ export function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2, duration: 1 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2"
+          className="absolute bottom-20 left-1/2 -translate-x-1/2"
         >
           <div className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex justify-center p-2">
             <motion.div
